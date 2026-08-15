@@ -7,8 +7,9 @@ from scraper.runner import run_scrapers_concurrently
 class FakeScraper(BaseScraper):
     """A lightweight stand-in that skips BaseScraper's network setup."""
 
-    def __init__(self, name, jobs=None, delay=0.0, raise_error=False):
+    def __init__(self, name, jobs=None, delay=0.0, raise_error=False, company_id=None):
         self.name = name
+        self.company_id = company_id
         self._jobs = jobs or []
         self._delay = delay
         self._raise_error = raise_error
@@ -29,6 +30,22 @@ def test_run_scrapers_concurrently_collects_results_by_name():
     results = run_scrapers_concurrently(scrapers, max_workers=2)
 
     assert results == {"a": [1, 2], "b": [1]}
+
+
+def test_run_scrapers_concurrently_uses_company_aware_keys():
+    scrapers = [
+        FakeScraper("greenhouse", jobs=["source-level"]),
+        FakeScraper("greenhouse", jobs=["databricks"], company_id="databricks"),
+        FakeScraper("greenhouse", jobs=["snowflake"], company_id="snowflake"),
+    ]
+
+    results = run_scrapers_concurrently(scrapers, max_workers=3)
+
+    assert results == {
+        "greenhouse": ["source-level"],
+        "greenhouse/databricks": ["databricks"],
+        "greenhouse/snowflake": ["snowflake"],
+    }
 
 
 def test_run_scrapers_concurrently_isolates_failures():

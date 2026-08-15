@@ -1,0 +1,13 @@
+{
+  "source": "remoteok",
+  "source_type": "job_board",
+  "company": null,
+  "status": "failed",
+  "jobs_found": 0,
+  "new_jobs": 0,
+  "duplicates": 0,
+  "validation_failures": 0,
+  "duration_seconds": 0.0,
+  "timestamp": "2026-08-15T06:46:56.001960Z",
+  "error": "boom"
+}

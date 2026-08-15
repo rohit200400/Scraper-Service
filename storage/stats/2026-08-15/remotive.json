@@ -1,10 +1,16 @@
 {
   "source": "remotive",
+  "source_type": "job_board",
+  "company": null,
   "date": "2026-08-15",
-  "jobs_scraped": 18,
+  "jobs_scraped": 16,
   "new_jobs": 0,
-  "duplicates": 18,
+  "duplicates": 16,
   "validation_failures": 0,
-  "runtime_seconds": 0.72,
-  "status": "success"
+  "runtime_seconds": 0.82,
+  "status": "success",
+  "requests_total": 1,
+  "requests_failed": 0,
+  "retries_total": 0,
+  "response_bytes_total": 0
 }

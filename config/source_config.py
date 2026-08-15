@@ -22,6 +22,10 @@ class SourceOverride(BaseModel):
     concurrency_weight: Optional[int] = Field(default=None, ge=1)
     board_tokens: Optional[List[str]] = None
     company_slugs: Optional[List[str]] = None
+    keyword: Optional[str] = None
+    pages: Optional[int] = Field(default=None, ge=1)
+    results_per_page: Optional[int] = Field(default=None, ge=1)
+    headless: Optional[bool] = None
 
 
 class SourcesConfig(BaseModel):

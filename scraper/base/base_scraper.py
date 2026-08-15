@@ -46,12 +46,15 @@ class BaseScraper(ABC):
 
     #: Short, filesystem-safe identifier used for logging and storage paths.
     name: str = "base"
+    source_type: str = "job_board"
 
     def __init__(
         self,
         request_timeout: Optional[int] = None,
         max_retries: Optional[int] = None,
         max_response_bytes: Optional[int] = None,
+        company_id: Optional[str] = None,
+        company_name: Optional[str] = None,
         storage_root: Optional[Path] = None,
         dedup_root: Optional[Path] = None,
         rejected_root: Optional[Path] = None,
@@ -65,6 +68,8 @@ class BaseScraper(ABC):
         self.max_response_bytes = (
             max_response_bytes if max_response_bytes is not None else self.settings.max_response_bytes
         )
+        self.company_id = company_id
+        self.company_name = company_name
         # Storage location overrides, primarily useful for test isolation.
         self.storage_root = storage_root
         self.dedup_root = dedup_root
@@ -80,9 +85,30 @@ class BaseScraper(ABC):
             }
         )
         self._rejected_records: List[Dict[str, Any]] = []
+        self._run_metrics: Dict[str, float] = {
+            "requests_total": 0,
+            "requests_failed": 0,
+            "retries_total": 0,
+            "response_bytes_total": 0,
+            "request_duration_seconds": 0.0,
+        }
 
-    def _request(self, url: str, params: Optional[Dict[str, Any]] = None) -> requests.Response:
+    @property
+    def storage_name(self) -> str:
+        """Filesystem key for persisted data; company collectors nest under source/company."""
+        if self.company_id:
+            return f"{self.name}/{self.company_id}"
+        return self.name
+
+    def _request(
+        self,
+        url: str,
+        params: Optional[Dict[str, Any]] = None,
+        headers: Optional[Dict[str, str]] = None,
+    ) -> requests.Response:
         """GET a URL with timeout handling, exponential-backoff retries, and a size cap."""
+
+        attempts = {"count": 0}
 
         @retry(
             stop=stop_after_attempt(max(self.max_retries, 1)),
@@ -91,10 +117,33 @@ class BaseScraper(ABC):
             reraise=True,
         )
         def _do_request() -> requests.Response:
-            response = self.session.get(url, params=params, timeout=self.request_timeout, stream=True)
-            response.raise_for_status()
-            self._enforce_response_size_limit(response)
-            return response
+            attempts["count"] += 1
+            if attempts["count"] > 1:
+                self._run_metrics["retries_total"] += 1
+
+            started = time.monotonic()
+            self._run_metrics["requests_total"] += 1
+
+            try:
+                response = self.session.get(
+                    url, params=params, headers=headers, timeout=self.request_timeout, stream=True
+                )
+                response.raise_for_status()
+                self._enforce_response_size_limit(response)
+
+                content_length = response.headers.get("Content-Length")
+                if content_length is not None:
+                    try:
+                        self._run_metrics["response_bytes_total"] += max(int(content_length), 0)
+                    except ValueError:
+                        pass
+
+                return response
+            except Exception:
+                self._run_metrics["requests_failed"] += 1
+                raise
+            finally:
+                self._run_metrics["request_duration_seconds"] += time.monotonic() - started
 
         return _do_request()
 
@@ -119,6 +168,10 @@ class BaseScraper(ABC):
         machine-readable reason and are persisted by `run()` at the end of
         the scrape.
         """
+        kwargs.setdefault("source", self.name)
+        kwargs.setdefault("source_type", self.source_type)
+        if self.company_id:
+            kwargs.setdefault("company_id", self.company_id)
         job, reason = build_job_posting(kwargs)
         if reason:
             self._rejected_records.append({"reason": reason, "record": kwargs})
@@ -133,9 +186,16 @@ class BaseScraper(ABC):
 
     def run(self) -> List[JobPosting]:
         """Execute the scraper end-to-end without letting failures propagate."""
-        log = logger.bind(source=self.name)
+        log = logger.bind(source=self.name, source_type=self.source_type, company=self.company_id)
         log.info("scraper_started")
         self._rejected_records = []
+        self._run_metrics = {
+            "requests_total": 0,
+            "requests_failed": 0,
+            "retries_total": 0,
+            "response_bytes_total": 0,
+            "request_duration_seconds": 0.0,
+        }
         start = time.monotonic()
         timestamp = datetime.now(timezone.utc)
 
@@ -156,37 +216,73 @@ class BaseScraper(ABC):
 
         new_jobs: List[JobPosting] = []
         duplicates = 0
+        storage_succeeded = True
+        
         if jobs:
-            seen_hashes = load_seen_hashes(self.name, root=self.dedup_root)
+            try:
+                seen_hashes = load_seen_hashes(self.storage_name, root=self.dedup_root)
+            except Exception as e:
+                log.bind(error=str(e)).warning("dedup_load_failed")
+                seen_hashes = set()  # Continue with empty dedup (conservative approach)
+            
             new_jobs = filter_new_jobs(jobs, seen_hashes)
             duplicates = len(jobs) - len(new_jobs)
             log.bind(new_jobs=len(new_jobs), duplicate_jobs=duplicates).info("dedup_completed")
 
             if new_jobs:
                 try:
-                    path = save_jobs(new_jobs, self.name, base_dir=self.storage_root)
-                    update_seen_hashes(self.name, new_jobs, seen_hashes, root=self.dedup_root)
-                    log.bind(path=str(path)).info("jobs_saved")
-                except Exception:  # noqa: BLE001 - storage failure shouldn't crash the run
-                    log.opt(exception=True).error("storage_failed")
+                    # CRITICAL: Storage MUST succeed before dedup update
+                    path = save_jobs(new_jobs, self.storage_name, base_dir=self.storage_root)
+                    log.bind(path=str(path), count=len(new_jobs)).info("jobs_saved")
+                    storage_succeeded = True
+                    
+                    # ONLY update dedup if storage succeeded
+                    try:
+                        update_seen_hashes(self.storage_name, new_jobs, seen_hashes, root=self.dedup_root)
+                    except Exception as e:
+                        log.bind(error=str(e)).error("dedup_update_failed")
+                        # Dedup failure is severe - affects next run's deduplication
+                        # But don't crash the run
+                        
+                except Exception as e:  # noqa: BLE001
+                    log.bind(error=str(e)).opt(exception=True).error("storage_failed")
+                    # Storage failure: jobs were not persisted
+                    # Do NOT update dedup (safety first)
+                    storage_succeeded = False
 
         if self._rejected_records:
             try:
-                path = save_rejected_records(self.name, self._rejected_records, base_dir=self.rejected_root)
+                path = save_rejected_records(self.storage_name, self._rejected_records, base_dir=self.rejected_root)
                 log.bind(count=len(self._rejected_records), path=str(path)).warning("rejected_records_saved")
             except Exception:  # noqa: BLE001 - rejected-record persistence shouldn't crash the run
                 log.opt(exception=True).error("rejected_records_save_failed")
 
+        # If storage failed, mark the run as failed to alert the user
+        if new_jobs and not storage_succeeded:
+            status = "failed"
+            error_msg = "Storage failed - jobs were not persisted"
+        else:
+            status = "success"
+            error_msg = None
+
         self._record_health(
-            status="success", jobs_found=len(jobs), new_jobs=len(new_jobs), duplicates=duplicates,
-            elapsed=elapsed, timestamp=timestamp,
+            status=status,
+            jobs_found=len(jobs),
+            new_jobs=len(new_jobs) if storage_succeeded else 0,
+            duplicates=duplicates,
+            elapsed=elapsed,
+            timestamp=timestamp,
+            error=error_msg,
         )
         self._record_stats(
-            status="success", jobs_scraped=len(jobs), new_jobs=len(new_jobs),
-            duplicates=duplicates, runtime=elapsed,
+            status=status,
+            jobs_scraped=len(jobs),
+            new_jobs=len(new_jobs) if storage_succeeded else 0,
+            duplicates=duplicates,
+            runtime=elapsed,
         )
 
-        return jobs
+        return jobs if storage_succeeded else []
 
     def _record_health(
         self,
@@ -202,11 +298,17 @@ class BaseScraper(ABC):
         try:
             record = HealthRecord(
                 source=self.name,
+                source_type=self.source_type,
+                company=self.company_id,
                 status=status,
                 jobs_found=jobs_found,
                 new_jobs=new_jobs,
                 duplicates=duplicates,
                 validation_failures=len(self._rejected_records),
+                requests_total=int(self._run_metrics["requests_total"]),
+                requests_failed=int(self._run_metrics["requests_failed"]),
+                retries_total=int(self._run_metrics["retries_total"]),
+                response_bytes_total=int(self._run_metrics["response_bytes_total"]),
                 duration_seconds=elapsed,
                 timestamp=timestamp,
                 error=error,
@@ -221,6 +323,8 @@ class BaseScraper(ABC):
         try:
             stats = ScraperStats(
                 source=self.name,
+                source_type=self.source_type,
+                company=self.company_id,
                 date=datetime.now(timezone.utc).date().isoformat(),
                 jobs_scraped=jobs_scraped,
                 new_jobs=new_jobs,
@@ -228,6 +332,10 @@ class BaseScraper(ABC):
                 validation_failures=len(self._rejected_records),
                 runtime_seconds=runtime,
                 status=status,
+                requests_total=int(self._run_metrics["requests_total"]),
+                requests_failed=int(self._run_metrics["requests_failed"]),
+                retries_total=int(self._run_metrics["retries_total"]),
+                response_bytes_total=int(self._run_metrics["response_bytes_total"]),
             )
             StatsService(root=self.stats_root).record(stats)
         except Exception:  # noqa: BLE001 - stats recording must never crash the run

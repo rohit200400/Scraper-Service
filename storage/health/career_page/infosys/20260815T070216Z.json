@@ -1,0 +1,13 @@
+{
+  "source": "career_page",
+  "source_type": "career_page",
+  "company": "infosys",
+  "status": "success",
+  "jobs_found": 0,
+  "new_jobs": 0,
+  "duplicates": 0,
+  "validation_failures": 0,
+  "duration_seconds": 4.98,
+  "timestamp": "2026-08-15T07:02:16.221644Z",
+  "error": null
+}

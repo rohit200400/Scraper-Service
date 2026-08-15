@@ -1,0 +1,13 @@
+{
+  "source": "career_page",
+  "source_type": "career_page",
+  "company": "cognizant",
+  "status": "success",
+  "jobs_found": 10,
+  "new_jobs": 0,
+  "duplicates": 10,
+  "validation_failures": 0,
+  "duration_seconds": 0.79,
+  "timestamp": "2026-08-15T08:19:23.095915Z",
+  "error": null
+}

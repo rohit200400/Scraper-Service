@@ -1,0 +1,17 @@
+{
+  "source": "greenhouse",
+  "source_type": "ats",
+  "company": "freshworks",
+  "status": "success",
+  "jobs_found": 0,
+  "new_jobs": 0,
+  "duplicates": 0,
+  "validation_failures": 0,
+  "requests_total": 3,
+  "requests_failed": 3,
+  "retries_total": 2,
+  "response_bytes_total": 0,
+  "duration_seconds": 5.43,
+  "timestamp": "2026-08-15T13:08:10.902894Z",
+  "error": null
+}

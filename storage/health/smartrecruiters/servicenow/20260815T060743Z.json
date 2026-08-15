@@ -1,0 +1,13 @@
+{
+  "source": "smartrecruiters",
+  "source_type": "ats",
+  "company": "servicenow",
+  "status": "success",
+  "jobs_found": 481,
+  "new_jobs": 0,
+  "duplicates": 481,
+  "validation_failures": 0,
+  "duration_seconds": 2.01,
+  "timestamp": "2026-08-15T06:07:43.596002Z",
+  "error": null
+}

@@ -23,6 +23,7 @@ class LeverScraper(BaseScraper):
     """Scraper for public Lever job boards across one or more companies."""
 
     name = "lever"
+    source_type = "ats"
     API_URL_TEMPLATE = "https://api.lever.co/v0/postings/{company}"
 
     def __init__(self, company_slugs: Optional[List[str]] = None, **kwargs: Any) -> None:

@@ -18,6 +18,14 @@ sources:
   themuse:
     enabled: true
 
+  naukri:
+    enabled: true
+    keyword: developer
+    pages: 1
+    results_per_page: 20
+    headless: true
+    request_timeout: 20
+
   greenhouse:
     enabled: true
     concurrency_weight: 2

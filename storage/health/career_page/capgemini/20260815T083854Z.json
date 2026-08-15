@@ -1,0 +1,13 @@
+{
+  "source": "career_page",
+  "source_type": "career_page",
+  "company": "capgemini",
+  "status": "success",
+  "jobs_found": 4,
+  "new_jobs": 0,
+  "duplicates": 4,
+  "validation_failures": 0,
+  "duration_seconds": 1.44,
+  "timestamp": "2026-08-15T08:38:54.955697Z",
+  "error": null
+}

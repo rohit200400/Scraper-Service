@@ -1,0 +1,13 @@
+{
+  "source": "career_page",
+  "source_type": "career_page",
+  "company": "amazon",
+  "status": "success",
+  "jobs_found": 29,
+  "new_jobs": 0,
+  "duplicates": 29,
+  "validation_failures": 0,
+  "duration_seconds": 1.39,
+  "timestamp": "2026-08-15T07:02:01.618210Z",
+  "error": null
+}

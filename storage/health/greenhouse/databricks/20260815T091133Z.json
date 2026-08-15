@@ -1,0 +1,13 @@
+{
+  "source": "greenhouse",
+  "source_type": "ats",
+  "company": "databricks",
+  "status": "success",
+  "jobs_found": 40500,
+  "new_jobs": 0,
+  "duplicates": 40500,
+  "validation_failures": 0,
+  "duration_seconds": 51.28,
+  "timestamp": "2026-08-15T09:11:33.727378Z",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "source": "greenhouse",
+  "source_type": "ats",
+  "company": null,
+  "status": "success",
+  "jobs_found": 960,
+  "new_jobs": 0,
+  "duplicates": 960,
+  "validation_failures": 0,
+  "duration_seconds": 3.22,
+  "timestamp": "2026-08-15T08:19:08.269177Z",
+  "error": null
+}

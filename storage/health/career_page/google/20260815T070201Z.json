@@ -1,0 +1,13 @@
+{
+  "source": "career_page",
+  "source_type": "career_page",
+  "company": "google",
+  "status": "success",
+  "jobs_found": 17,
+  "new_jobs": 0,
+  "duplicates": 17,
+  "validation_failures": 0,
+  "duration_seconds": 3.07,
+  "timestamp": "2026-08-15T07:02:01.593805Z",
+  "error": null
+}

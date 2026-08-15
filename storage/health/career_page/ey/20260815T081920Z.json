@@ -1,0 +1,13 @@
+{
+  "source": "career_page",
+  "source_type": "career_page",
+  "company": "ey",
+  "status": "success",
+  "jobs_found": 4,
+  "new_jobs": 3,
+  "duplicates": 1,
+  "validation_failures": 0,
+  "duration_seconds": 0.86,
+  "timestamp": "2026-08-15T08:19:20.242293Z",
+  "error": null
+}

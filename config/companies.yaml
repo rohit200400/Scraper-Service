@@ -1,0 +1,292 @@
+# Starter company catalog for ATS and career-page collection.
+# Entries are enabled for collection, but assumption metadata still marks
+# provider identifiers/API endpoints that should be verified if a company
+# returns no jobs.
+
+companies:
+  microsoft:
+    enabled: true
+    source_type: ats
+    ats: workday
+    display_name: Microsoft
+    careers_url: https://careers.microsoft.com/
+    metadata:
+      segment: product
+      assumption: Workday is a common enterprise ATS; api_url must be verified before enabling.
+    ats_config: {}
+
+  google:
+    enabled: true
+    source_type: career_page
+    career_page: generic
+    display_name: Google
+    careers_url: https://www.google.com/about/careers/applications/jobs/results/
+    metadata:
+      segment: product
+      assumption: Direct careers site; static/JS parsing strategy must be verified before enabling.
+
+  amazon:
+    enabled: true
+    source_type: career_page
+    career_page: generic
+    display_name: Amazon
+    careers_url: https://www.amazon.jobs/en/search
+    metadata:
+      segment: product
+      assumption: Direct careers site; API endpoint must be verified before enabling.
+
+  databricks:
+    enabled: true
+    source_type: ats
+    ats: greenhouse
+    display_name: Databricks
+    metadata:
+      segment: product
+      assumption: Greenhouse mapping requires verified board_token.
+    ats_config:
+      board_token: databricks
+
+  snowflake:
+    enabled: true
+    source_type: ats
+    ats: greenhouse
+    display_name: Snowflake
+    metadata:
+      segment: product
+      assumption: Greenhouse mapping requires verified board_token.
+    ats_config:
+      board_token: snowflake
+
+  salesforce:
+    enabled: true
+    source_type: ats
+    ats: workday
+    display_name: Salesforce
+    metadata:
+      segment: product
+      assumption: Workday mapping requires verified api_url.
+    ats_config: {}
+
+  servicenow:
+    enabled: true
+    source_type: ats
+    ats: smartrecruiters
+    display_name: ServiceNow
+    metadata:
+      segment: product
+      assumption: SmartRecruiters identifier must be verified.
+    ats_config:
+      company_identifier: servicenow
+
+  adobe:
+    enabled: true
+    source_type: ats
+    ats: workday
+    display_name: Adobe
+    metadata:
+      segment: product
+      assumption: Workday mapping requires verified api_url.
+    ats_config: {}
+
+  atlassian:
+    enabled: true
+    source_type: ats
+    ats: lever
+    display_name: Atlassian
+    metadata:
+      segment: product
+      assumption: Lever company_slug must be verified before enabling.
+    ats_config:
+      company_slug: atlassian
+
+  razorpay:
+    enabled: true
+    source_type: ats
+    ats: greenhouse
+    display_name: Razorpay
+    metadata:
+      segment: indian_product
+      assumption: Greenhouse mapping requires verified board_token.
+    ats_config:
+      board_token: razorpay
+
+  phonepe:
+    enabled: true
+    source_type: career_page
+    career_page: generic
+    display_name: PhonePe
+    careers_url: https://www.phonepe.com/careers/jobs/
+    metadata:
+      segment: indian_product
+      assumption: Direct career page; parsing strategy must be verified before enabling.
+
+  groww:
+    enabled: true
+    source_type: career_page
+    career_page: generic
+    display_name: Groww
+    careers_url: https://groww.in/careers
+    metadata:
+      segment: indian_product
+      assumption: Direct career page; parsing strategy must be verified before enabling.
+
+  cred:
+    enabled: true
+    source_type: career_page
+    career_page: generic
+    display_name: CRED
+    careers_url: https://careers.cred.club/
+    metadata:
+      segment: indian_product
+      assumption: Direct career page; parsing strategy must be verified before enabling.
+
+  meesho:
+    enabled: true
+    source_type: career_page
+    career_page: generic
+    display_name: Meesho
+    careers_url: https://www.meesho.io/jobs
+    metadata:
+      segment: indian_product
+      assumption: Direct career page; parsing strategy must be verified before enabling.
+
+  flipkart:
+    enabled: true
+    source_type: career_page
+    career_page: generic
+    display_name: Flipkart
+    careers_url: https://www.flipkartcareers.com/
+    metadata:
+      segment: indian_product
+      assumption: Direct career page; parsing strategy must be verified before enabling.
+
+  swiggy:
+    enabled: true
+    source_type: career_page
+    career_page: generic
+    display_name: Swiggy
+    careers_url: https://careers.swiggy.com/
+    metadata:
+      segment: indian_product
+      assumption: Direct career page; parsing strategy must be verified before enabling.
+
+  zomato:
+    enabled: true
+    source_type: career_page
+    career_page: generic
+    display_name: Zomato
+    careers_url: https://www.zomato.com/careers
+    metadata:
+      segment: indian_product
+      assumption: Direct career page; parsing strategy must be verified before enabling.
+
+  freshworks:
+    enabled: true
+    source_type: ats
+    ats: greenhouse
+    display_name: Freshworks
+    metadata:
+      segment: indian_product
+      assumption: Greenhouse mapping requires verified board_token.
+    ats_config:
+      board_token: freshworks
+
+  accenture:
+    enabled: true
+    source_type: career_page
+    career_page: generic
+    display_name: Accenture
+    careers_url: https://www.accenture.com/us-en/careers/jobsearch
+    metadata:
+      segment: consulting_services
+      assumption: Direct career site; parsing strategy must be verified before enabling.
+
+  deloitte:
+    enabled: true
+    source_type: career_page
+    career_page: generic
+    display_name: Deloitte
+    careers_url: https://apply.deloitte.com/careers
+    metadata:
+      segment: consulting_services
+      assumption: Direct career site; parsing strategy must be verified before enabling.
+
+  ey:
+    enabled: true
+    source_type: career_page
+    career_page: generic
+    display_name: EY
+    careers_url: https://www.ey.com/en_gl/careers/job-search
+    metadata:
+      segment: consulting_services
+      assumption: Direct career site; parsing strategy must be verified before enabling.
+
+  pwc:
+    enabled: true
+    source_type: career_page
+    career_page: generic
+    display_name: PwC
+    careers_url: https://jobs.us.pwc.com/
+    metadata:
+      segment: consulting_services
+      assumption: Direct career site; parsing strategy must be verified before enabling.
+
+  kpmg:
+    enabled: true
+    source_type: career_page
+    career_page: generic
+    display_name: KPMG
+    careers_url: https://kpmg.com/xx/en/home/careers.html
+    metadata:
+      segment: consulting_services
+      assumption: Direct career site; parsing strategy must be verified before enabling.
+
+  capgemini:
+    enabled: true
+    source_type: career_page
+    career_page: generic
+    display_name: Capgemini
+    careers_url: https://www.capgemini.com/careers/join-us/
+    metadata:
+      segment: consulting_services
+      assumption: Direct career site; parsing strategy must be verified before enabling.
+
+  cognizant:
+    enabled: true
+    source_type: career_page
+    career_page: generic
+    display_name: Cognizant
+    careers_url: https://careers.cognizant.com/global-en/jobs/
+    metadata:
+      segment: consulting_services
+      assumption: Direct career site; parsing strategy must be verified before enabling.
+
+  infosys:
+    enabled: true
+    source_type: career_page
+    career_page: generic
+    display_name: Infosys
+    careers_url: https://www.infosys.com/careers/apply.html
+    metadata:
+      segment: consulting_services
+      assumption: Direct career site; parsing strategy must be verified before enabling.
+
+  wipro:
+    enabled: true
+    source_type: career_page
+    career_page: generic
+    display_name: Wipro
+    careers_url: https://careers.wipro.com/careers-home/
+    metadata:
+      segment: consulting_services
+      assumption: Direct career site; parsing strategy must be verified before enabling.
+
+  tcs:
+    enabled: true
+    source_type: career_page
+    career_page: generic
+    display_name: TCS
+    careers_url: https://www.tcs.com/careers
+    metadata:
+      segment: consulting_services
+      assumption: Direct career site; parsing strategy must be verified before enabling.

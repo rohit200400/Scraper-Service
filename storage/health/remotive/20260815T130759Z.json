@@ -1,0 +1,17 @@
+{
+  "source": "remotive",
+  "source_type": "job_board",
+  "company": null,
+  "status": "success",
+  "jobs_found": 16,
+  "new_jobs": 0,
+  "duplicates": 16,
+  "validation_failures": 0,
+  "requests_total": 1,
+  "requests_failed": 0,
+  "retries_total": 0,
+  "response_bytes_total": 0,
+  "duration_seconds": 0.82,
+  "timestamp": "2026-08-15T13:07:59.181178Z",
+  "error": null
+}

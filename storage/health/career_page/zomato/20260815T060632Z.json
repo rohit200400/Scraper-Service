@@ -1,0 +1,13 @@
+{
+  "source": "career_page",
+  "source_type": "career_page",
+  "company": "zomato",
+  "status": "failed",
+  "jobs_found": 0,
+  "new_jobs": 0,
+  "duplicates": 0,
+  "validation_failures": 0,
+  "duration_seconds": 49.56,
+  "timestamp": "2026-08-15T06:06:32.576017Z",
+  "error": "HTTPSConnectionPool(host='www.zomato.com', port=443): Read timed out. (read timeout=15)"
+}

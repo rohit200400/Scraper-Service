@@ -1,0 +1,13 @@
+{
+  "source": "arbeitnow",
+  "source_type": "job_board",
+  "company": null,
+  "status": "success",
+  "jobs_found": 175,
+  "new_jobs": 3,
+  "duplicates": 172,
+  "validation_failures": 0,
+  "duration_seconds": 0.73,
+  "timestamp": "2026-08-15T09:01:57.327260Z",
+  "error": null
+}

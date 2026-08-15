@@ -1,0 +1,13 @@
+{
+  "source": "themuse",
+  "source_type": "job_board",
+  "company": null,
+  "status": "success",
+  "jobs_found": 20,
+  "new_jobs": 0,
+  "duplicates": 20,
+  "validation_failures": 0,
+  "duration_seconds": 1.77,
+  "timestamp": "2026-08-15T09:04:56.184001Z",
+  "error": null
+}

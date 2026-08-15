@@ -1,0 +1,16 @@
+{
+  "source": "lever",
+  "source_type": "ats",
+  "company": "atlassian",
+  "date": "2026-08-15",
+  "jobs_scraped": 0,
+  "new_jobs": 0,
+  "duplicates": 0,
+  "validation_failures": 0,
+  "runtime_seconds": 8.68,
+  "status": "success",
+  "requests_total": 3,
+  "requests_failed": 3,
+  "retries_total": 2,
+  "response_bytes_total": 0
+}

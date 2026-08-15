@@ -22,6 +22,7 @@ class GreenhouseScraper(BaseScraper):
     """Scraper for public Greenhouse job boards across one or more companies."""
 
     name = "greenhouse"
+    source_type = "ats"
     API_URL_TEMPLATE = "https://boards-api.greenhouse.io/v1/boards/{token}/jobs"
 
     def __init__(self, board_tokens: Optional[List[str]] = None, **kwargs: Any) -> None:

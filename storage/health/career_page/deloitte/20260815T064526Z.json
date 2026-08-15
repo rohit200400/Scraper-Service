@@ -1,0 +1,13 @@
+{
+  "source": "career_page",
+  "source_type": "career_page",
+  "company": "deloitte",
+  "status": "success",
+  "jobs_found": 9,
+  "new_jobs": 9,
+  "duplicates": 0,
+  "validation_failures": 0,
+  "duration_seconds": 2.62,
+  "timestamp": "2026-08-15T06:45:26.848510Z",
+  "error": null
+}

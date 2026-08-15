@@ -1,0 +1,13 @@
+{
+  "source": "career_page",
+  "source_type": "career_page",
+  "company": "kpmg",
+  "status": "failed",
+  "jobs_found": 0,
+  "new_jobs": 0,
+  "duplicates": 0,
+  "validation_failures": 0,
+  "duration_seconds": 5.04,
+  "timestamp": "2026-08-15T06:06:37.017342Z",
+  "error": "404 Client Error: Not Found for url: https://kpmg.com/xx/en/home/careers.html"
+}

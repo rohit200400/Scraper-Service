@@ -1,0 +1,13 @@
+{
+  "source": "career_page",
+  "source_type": "career_page",
+  "company": "accenture",
+  "status": "success",
+  "jobs_found": 64,
+  "new_jobs": 0,
+  "duplicates": 64,
+  "validation_failures": 0,
+  "duration_seconds": 0.79,
+  "timestamp": "2026-08-15T07:02:10.346730Z",
+  "error": null
+}

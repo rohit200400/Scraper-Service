@@ -1,0 +1,13 @@
+{
+  "source": "career_page",
+  "source_type": "career_page",
+  "company": "phonepe",
+  "status": "success",
+  "jobs_found": 1,
+  "new_jobs": 0,
+  "duplicates": 1,
+  "validation_failures": 0,
+  "duration_seconds": 1.08,
+  "timestamp": "2026-08-15T09:11:41.210456Z",
+  "error": null
+}

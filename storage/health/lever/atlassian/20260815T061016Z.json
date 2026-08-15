@@ -1,0 +1,13 @@
+{
+  "source": "lever",
+  "source_type": "ats",
+  "company": "atlassian",
+  "status": "failed",
+  "jobs_found": 0,
+  "new_jobs": 0,
+  "duplicates": 0,
+  "validation_failures": 0,
+  "duration_seconds": 8.32,
+  "timestamp": "2026-08-15T06:10:16.208771Z",
+  "error": "404 Client Error: Not Found for url: https://api.lever.co/v0/postings/atlassian?mode=json"
+}

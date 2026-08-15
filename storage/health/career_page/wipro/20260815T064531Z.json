@@ -1,0 +1,13 @@
+{
+  "source": "career_page",
+  "source_type": "career_page",
+  "company": "wipro",
+  "status": "success",
+  "jobs_found": 36,
+  "new_jobs": 36,
+  "duplicates": 0,
+  "validation_failures": 0,
+  "duration_seconds": 4.25,
+  "timestamp": "2026-08-15T06:45:31.903117Z",
+  "error": null
+}

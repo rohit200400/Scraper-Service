@@ -1,0 +1,13 @@
+{
+  "source": "greenhouse",
+  "source_type": "ats",
+  "company": "razorpay",
+  "status": "success",
+  "jobs_found": 0,
+  "new_jobs": 0,
+  "duplicates": 0,
+  "validation_failures": 0,
+  "duration_seconds": 6.96,
+  "timestamp": "2026-08-15T09:11:37.604660Z",
+  "error": null
+}

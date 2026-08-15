@@ -41,3 +41,12 @@ def test_dedup_index_is_isolated_per_source(tmp_path, valid_job_kwargs):
 
     assert job.job_hash in load_seen_hashes("remoteok", root=tmp_path)
     assert job.job_hash not in load_seen_hashes("remotive", root=tmp_path)
+
+
+def test_load_seen_hashes_respects_max_hashes_limit(tmp_path):
+    dedup_file = tmp_path / "remoteok.hashes"
+    dedup_file.write_text("\n".join(f"hash_{i}" for i in range(10)) + "\n", encoding="utf-8")
+
+    seen = load_seen_hashes("remoteok", root=tmp_path, max_hashes=3)
+
+    assert seen == {"hash_7", "hash_8", "hash_9"}
