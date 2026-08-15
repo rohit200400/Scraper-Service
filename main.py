@@ -1,0 +1,50 @@
+"""Entry point: discovers scrapers via the plugin registry, applies
+config/sources.yaml overrides, and executes them concurrently. A failure
+in one source is logged and skipped; it never aborts the others.
+"""
+from typing import List
+
+from config.settings import get_settings
+from config.source_config import get_enabled_source_names, load_source_config
+from scraper.base.base_scraper import BaseScraper
+from scraper.base.registry import discover_scrapers
+from scraper.runner import run_scrapers_concurrently
+from scraper.utils.logger import logger
+
+
+def build_scrapers() -> List[BaseScraper]:
+    """Discover registered scrapers and instantiate the enabled ones with overrides."""
+    registered = discover_scrapers()
+    sources_config = load_source_config()
+    enabled_names = get_enabled_source_names(sources_config)
+    overrides = {source.name: source for source in sources_config.sources}
+
+    scrapers: List[BaseScraper] = []
+    for name, scraper_cls in registered.items():
+        if enabled_names is not None and name not in enabled_names:
+            continue
+
+        cfg = overrides.get(name)
+        kwargs = {}
+        if cfg is not None:
+            if cfg.request_timeout is not None:
+                kwargs["request_timeout"] = cfg.request_timeout
+            if cfg.max_retries is not None:
+                kwargs["max_retries"] = cfg.max_retries
+        scrapers.append(scraper_cls(**kwargs))
+
+    return scrapers
+
+
+def main() -> None:
+    settings = get_settings()
+    scrapers = build_scrapers()
+
+    results = run_scrapers_concurrently(scrapers, max_workers=settings.max_workers)
+    summary = {name: len(jobs) for name, jobs in results.items()}
+
+    logger.info(f"run_summary={summary}")
+
+
+if __name__ == "__main__":
+    main()

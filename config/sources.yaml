@@ -1,0 +1,13 @@
+# Per-source overrides for the scraping service.
+# Any source not listed here runs with default settings from .env.
+# Set enabled: false to skip a source without removing its code.
+
+sources:
+  - name: remoteok
+    enabled: true
+
+  - name: remotive
+    enabled: true
+
+  - name: wellfound
+    enabled: false  # scaffold only - not implemented yet

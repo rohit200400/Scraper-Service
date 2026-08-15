@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# secrets / local config
+.env
+
+# scraped data & logs (regenerated at runtime)
+storage/raw/*
+!storage/raw/.gitkeep
+storage/logs/*
+!storage/logs/.gitkeep
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
