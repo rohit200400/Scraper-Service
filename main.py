@@ -17,23 +17,34 @@ def build_scrapers() -> List[BaseScraper]:
     registered = discover_scrapers()
     sources_config = load_source_config()
     enabled_names = get_enabled_source_names(sources_config)
-    overrides = {source.name: source for source in sources_config.sources}
+    overrides = sources_config.sources
 
     scrapers: List[BaseScraper] = []
+    weights: List[int] = []
     for name, scraper_cls in registered.items():
         if enabled_names is not None and name not in enabled_names:
             continue
 
-        cfg = overrides.get(name)
+        override = overrides.get(name)
         kwargs = {}
-        if cfg is not None:
-            if cfg.request_timeout is not None:
-                kwargs["request_timeout"] = cfg.request_timeout
-            if cfg.max_retries is not None:
-                kwargs["max_retries"] = cfg.max_retries
-        scrapers.append(scraper_cls(**kwargs))
+        if override is not None:
+            if override.request_timeout is not None:
+                kwargs["request_timeout"] = override.request_timeout
+            if override.max_retries is not None:
+                kwargs["max_retries"] = override.max_retries
+            if override.max_response_bytes is not None:
+                kwargs["max_response_bytes"] = override.max_response_bytes
+            if name == "greenhouse" and override.board_tokens is not None:
+                kwargs["board_tokens"] = override.board_tokens
+            if name == "lever" and override.company_slugs is not None:
+                kwargs["company_slugs"] = override.company_slugs
 
-    return scrapers
+        scrapers.append(scraper_cls(**kwargs))
+        weights.append(override.concurrency_weight if override and override.concurrency_weight else 1)
+
+    # Best-effort scheduling priority: heavier sources are submitted to the pool first.
+    ordered = [s for _, s in sorted(zip(weights, scrapers), key=lambda pair: pair[0], reverse=True)]
+    return ordered
 
 
 def main() -> None:

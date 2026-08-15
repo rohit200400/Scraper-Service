@@ -7,6 +7,10 @@ from typing import List, Optional
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl, field_validator, model_validator
 
 from scraper.utils.hashing import generate_job_hash
+from scraper.utils.url_security import validate_url_scheme
+
+MAX_DESCRIPTION_LENGTH = 20_000
+_PLACEHOLDER_COMPANY_NAMES = {"unknown", "n/a", "none", ""}
 
 
 class JobPosting(BaseModel):
@@ -17,7 +21,7 @@ class JobPosting(BaseModel):
     source: str
     title: str
     company: str
-    location: Optional[str] = None
+    location: str
     salary: Optional[str] = None
     job_url: HttpUrl
     description: Optional[str] = None
@@ -26,11 +30,33 @@ class JobPosting(BaseModel):
     scraped_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     job_hash: str = ""
 
-    @field_validator("source", "title", "company")
+    @field_validator("source", "title", "company", "location")
     @classmethod
     def _not_blank(cls, value: str) -> str:
         if not value or not value.strip():
             raise ValueError("must not be blank")
+        return value
+
+    @field_validator("company")
+    @classmethod
+    def _company_not_placeholder(cls, value: str) -> str:
+        if value.strip().lower() in _PLACEHOLDER_COMPANY_NAMES:
+            raise ValueError("company must not be a placeholder value such as 'Unknown'")
+        return value
+
+    @field_validator("job_url")
+    @classmethod
+    def _restrict_url_scheme(cls, value: HttpUrl) -> HttpUrl:
+        # HttpUrl already restricts to http/https; this adds an explicit,
+        # independently-testable check and a single source of truth for the rule.
+        validate_url_scheme(str(value))
+        return value
+
+    @field_validator("description")
+    @classmethod
+    def _truncate_description(cls, value: Optional[str]) -> Optional[str]:
+        if value and len(value) > MAX_DESCRIPTION_LENGTH:
+            return value[:MAX_DESCRIPTION_LENGTH]
         return value
 
     @model_validator(mode="after")

@@ -6,12 +6,10 @@ https://remotive.com/api/remote-jobs
 from typing import Any, Dict, List, Optional
 
 from dateutil import parser as date_parser
-from pydantic import ValidationError
 
 from scraper.base.base_scraper import BaseScraper
 from scraper.base.registry import register_scraper
 from scraper.models.job_posting import JobPosting
-from scraper.utils.logger import logger
 
 
 @register_scraper
@@ -28,20 +26,17 @@ class RemotiveScraper(BaseScraper):
 
         jobs: List[JobPosting] = []
         for entry in raw_jobs:
-            try:
-                jobs.append(self._parse_job(entry))
-            except ValidationError as exc:
-                logger.bind(source=self.name, job_id=entry.get("id")).warning(
-                    f"skipping_invalid_job error={exc}"
-                )
+            job = self._parse_job(entry)
+            if job is not None:
+                jobs.append(job)
         return jobs
 
-    def _parse_job(self, entry: Dict[str, Any]) -> JobPosting:
-        return JobPosting(
+    def _parse_job(self, entry: Dict[str, Any]) -> Optional[JobPosting]:
+        return self._build_job(
             source=self.name,
             title=entry.get("title", "Unknown"),
             company=entry.get("company_name", "Unknown"),
-            location=entry.get("candidate_required_location"),
+            location=entry.get("candidate_required_location") or "Remote",
             salary=entry.get("salary") or None,
             job_url=entry.get("url"),
             description=entry.get("description"),
@@ -57,3 +52,4 @@ class RemotiveScraper(BaseScraper):
             return date_parser.parse(value)
         except (ValueError, OverflowError):
             return None
+

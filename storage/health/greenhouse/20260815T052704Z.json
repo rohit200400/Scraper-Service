@@ -1,0 +1,11 @@
+{
+  "source": "greenhouse",
+  "status": "success",
+  "jobs_found": 961,
+  "new_jobs": 1,
+  "duplicates": 960,
+  "validation_failures": 0,
+  "duration_seconds": 3.72,
+  "timestamp": "2026-08-15T05:27:04.281082Z",
+  "error": null
+}

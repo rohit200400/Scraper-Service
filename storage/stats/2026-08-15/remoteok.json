@@ -1,0 +1,10 @@
+{
+  "source": "remoteok",
+  "date": "2026-08-15",
+  "jobs_scraped": 100,
+  "new_jobs": 0,
+  "duplicates": 100,
+  "validation_failures": 0,
+  "runtime_seconds": 1.26,
+  "status": "success"
+}

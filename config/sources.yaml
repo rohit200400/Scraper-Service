@@ -3,11 +3,36 @@
 # Set enabled: false to skip a source without removing its code.
 
 sources:
-  - name: remoteok
+  remoteok:
+    enabled: true
+    request_timeout: 20
+    max_retries: 3
+    max_response_bytes: 20971520
+
+  remotive:
     enabled: true
 
-  - name: remotive
+  arbeitnow:
     enabled: true
 
-  - name: wellfound
+  themuse:
+    enabled: true
+
+  greenhouse:
+    enabled: true
+    concurrency_weight: 2
+    board_tokens:
+      - gitlab
+      - stripe
+      - airbnb
+
+  lever:
+    enabled: false  # enable only after adding real Lever company slugs below
+    concurrency_weight: 2
+    company_slugs: []
+
+  ycombinator:
+    enabled: false  # scaffold only - not implemented yet
+
+  wellfound:
     enabled: false  # scaffold only - not implemented yet

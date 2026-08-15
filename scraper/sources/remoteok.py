@@ -6,12 +6,10 @@ https://remoteok.com/api returns a JSON array whose first element is a
 from typing import Any, Dict, List, Optional
 
 from dateutil import parser as date_parser
-from pydantic import ValidationError
 
 from scraper.base.base_scraper import BaseScraper
 from scraper.base.registry import register_scraper
 from scraper.models.job_posting import JobPosting
-from scraper.utils.logger import logger
 
 
 @register_scraper
@@ -30,17 +28,18 @@ class RemoteOKScraper(BaseScraper):
             if not isinstance(entry, dict) or "position" not in entry:
                 # Skips the legal notice entry and any malformed rows.
                 continue
-            try:
-                jobs.append(self._parse_job(entry))
-            except ValidationError as exc:
-                logger.bind(source=self.name, job_id=entry.get("id")).warning(
-                    f"skipping_invalid_job error={exc}"
-                )
+            job = self._parse_job(entry)
+            if job is not None:
+                jobs.append(job)
         return jobs
 
-    def _parse_job(self, entry: Dict[str, Any]) -> JobPosting:
-        job_url = entry.get("url") or f"https://remoteok.com{entry.get('slug', '')}"
-        return JobPosting(
+    def _parse_job(self, entry: Dict[str, Any]) -> Optional[JobPosting]:
+        job_url = entry.get("url") or (f"https://remoteok.com{entry['slug']}" if entry.get("slug") else None)
+        if not job_url:
+            self._rejected_records.append({"reason": "missing_job_url", "record": entry})
+            return None
+
+        return self._build_job(
             source=self.name,
             title=entry.get("position", "Unknown"),
             company=entry.get("company", "Unknown"),
@@ -68,3 +67,4 @@ class RemoteOKScraper(BaseScraper):
         if salary_min and salary_max:
             return f"${salary_min:,} - ${salary_max:,}"
         return None
+

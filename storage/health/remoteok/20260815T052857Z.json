@@ -1,0 +1,11 @@
+{
+  "source": "remoteok",
+  "status": "success",
+  "jobs_found": 100,
+  "new_jobs": 1,
+  "duplicates": 99,
+  "validation_failures": 0,
+  "duration_seconds": 2.07,
+  "timestamp": "2026-08-15T05:28:57.632957Z",
+  "error": null
+}

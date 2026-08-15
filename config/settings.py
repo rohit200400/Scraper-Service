@@ -28,6 +28,8 @@ class Settings(BaseSettings):
     log_level: str = Field(default="INFO", validation_alias="LOG_LEVEL")
     storage_root: Path = Field(default=Path("storage/raw"), validation_alias="STORAGE_ROOT")
     max_workers: int = Field(default=5, ge=1, validation_alias="MAX_WORKERS")
+    max_response_bytes: int = Field(default=20 * 1024 * 1024, ge=1, validation_alias="MAX_RESPONSE_BYTES")
+    log_json: bool = Field(default=False, validation_alias="LOG_JSON")
 
 
 @lru_cache

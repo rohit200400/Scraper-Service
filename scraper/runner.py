@@ -27,7 +27,7 @@ def run_scrapers_concurrently(
             name = future_to_name[future]
             try:
                 results[name] = future.result()
-            except Exception as exc:  # noqa: BLE001 - a task failure must not affect other sources
-                logger.bind(source=name).error(f"scraper_task_failed error={exc!r}")
+            except Exception:  # noqa: BLE001 - a task failure must not affect other sources
+                logger.bind(source=name).opt(exception=True).error("scraper_task_failed")
                 results[name] = []
     return results
